@@ -17,7 +17,7 @@ const CONDITION_TYPES: { value: ConditionType; label: string }[] = [
 ];
 
 const INPUT_CLASS =
-  "w-full rounded-lg border border-slate-300/75 bg-white/70 px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 backdrop-blur-sm transition-colors focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-white/12 dark:bg-white/[0.03] dark:text-slate-100 dark:placeholder-slate-500 dark:focus:bg-white/[0.05]";
+  "w-full rounded-xl border border-line bg-bg-subtle px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors focus:border-accent focus:outline-none";
 
 export function ConditionEditor({ value, onChange }: ConditionEditorProps) {
   const update = (patch: Partial<StructuredCondition>) => {

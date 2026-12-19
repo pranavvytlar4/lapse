@@ -1,4 +1,43 @@
-export function LapseLogo({ className = "h-9 w-9" }: { className?: string }) {
+export function LapseLogo({
+  className = "h-9 w-9",
+  monochrome = false,
+}: {
+  className?: string;
+  monochrome?: boolean;
+}) {
+  if (monochrome) {
+    return (
+      <svg
+        viewBox="0 0 64 64"
+        fill="none"
+        aria-hidden="true"
+        className={`${className} shrink-0 text-ink transition-transform duration-300 ease-out group-hover:scale-105 group-hover:-rotate-3`}
+      >
+        <path
+          d="M16 12V44C16 48.4183 19.5817 52 24 52H48"
+          stroke="currentColor"
+          strokeWidth="7.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M28 16C39.0457 16 48 24.9543 48 36"
+          stroke="currentColor"
+          strokeWidth="6"
+          strokeLinecap="round"
+        />
+        <path
+          d="M28 28C32.4183 28 36 31.5817 36 36"
+          stroke="currentColor"
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeOpacity="0.92"
+        />
+        <circle cx="48" cy="16" r="4.8" fill="currentColor" />
+      </svg>
+    );
+  }
+
   return (
     <svg
       viewBox="0 0 64 64"

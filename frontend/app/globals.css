@@ -2,37 +2,195 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-ink: var(--accent-ink);
+  --color-glow: var(--glow);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
 :root {
   color-scheme: light;
-  --lapse-bg: #f6f8fc;
-  --lapse-surface: #ffffff;
-  --lapse-surface-muted: #f1f5f9;
-  --lapse-border: rgba(15, 23, 42, 0.09);
-  --lapse-text: #0f172a;
-  --lapse-text-muted: #475569;
+  --bg: #fafafa;
+  --bg-elev: #fff;
+  --bg-subtle: #f2f3f8;
+  --line: #0f172a17;
+  --line-strong: #0f172a29;
+  --ink: #0b0d14;
+  --ink-muted: #5a6072;
+  --accent: #4f46e5;
+  --accent-2: #06b6d4;
+  --accent-ink: #fff;
+  --glow: #4f46e52e;
+  --lapse-bg: var(--bg);
+  --lapse-surface: var(--bg-elev);
+  --lapse-surface-muted: var(--bg-subtle);
+  --lapse-border: var(--line);
+  --lapse-text: var(--ink);
+  --lapse-text-muted: var(--ink-muted);
   --lapse-grid-dot: rgba(15, 23, 42, 0.075);
-  --lapse-spotlight: rgba(37, 99, 235, 0.085);
+  --lapse-spotlight: rgba(79, 70, 229, 0.085);
 }
 
 .dark {
   color-scheme: dark;
-  --lapse-bg: #050811;
-  --lapse-surface: #0b1120;
-  --lapse-surface-muted: #070b15;
-  --lapse-border: rgba(148, 163, 184, 0.14);
-  --lapse-text: #f1f5f9;
-  --lapse-text-muted: #94a3b8;
+  --bg: #07080d;
+  --bg-elev: #0f1018;
+  --bg-subtle: #161824;
+  --line: #ffffff16;
+  --line-strong: #ffffff29;
+  --ink: #f4f5fa;
+  --ink-muted: #9499ad;
+  --accent: #7c6cff;
+  --accent-2: #22d3ee;
+  --accent-ink: #fff;
+  --glow: #7c6cff40;
+  --lapse-bg: var(--bg);
+  --lapse-surface: var(--bg-elev);
+  --lapse-surface-muted: var(--bg-subtle);
+  --lapse-border: var(--line);
+  --lapse-text: var(--ink);
+  --lapse-text-muted: var(--ink-muted);
   --lapse-grid-dot: rgba(148, 163, 184, 0.095);
-  --lapse-spotlight: rgba(59, 130, 246, 0.16);
+  --lapse-spotlight: rgba(124, 108, 255, 0.16);
 }
 
 body {
-  background-color: var(--lapse-bg);
-  color: var(--lapse-text);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-plus-jakarta), "Plus Jakarta Sans Variable", ui-sans-serif, system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   transition: background-color 220ms ease, color 220ms ease;
+}
+
+.studio-grid-bg {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in oklab, var(--ink) 11%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 26px 26px;
+}
+
+.studio-card {
+  background: color-mix(in oklab, var(--bg-elev) 92%, transparent);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.7), 0 12px 32px -18px rgba(15, 23, 42, 0.16);
+}
+
+.dark .studio-card {
+  background: color-mix(in oklab, var(--bg-elev) 92%, transparent);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.05), 0 12px 36px -18px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes aurora-drift-a {
+  0%,
+  100% {
+    transform: translate(-4%, -3%) scale(1);
+  }
+  50% {
+    transform: translate(5%, 4%) scale(1.08);
+  }
+}
+
+@keyframes aurora-drift-b {
+  0%,
+  100% {
+    transform: translate(4%, 2%) scale(1.04);
+  }
+  50% {
+    transform: translate(-5%, -4%) scale(0.96);
+  }
+}
+
+.animate-aurora-a {
+  animation: aurora-drift-a 16s ease-in-out infinite;
+}
+
+.animate-aurora-b {
+  animation: aurora-drift-b 20s ease-in-out infinite;
+}
+
+@keyframes ai-gradient-flow {
+  0%,
+  100% {
+    background-position: 0px center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+.animate-ai-gradient {
+  background-size: 240% 200%;
+  animation: ai-gradient-flow 6.5s ease-in-out infinite;
+}
+
+@keyframes benchroom-phrase-in {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(10px);
+    clip-path: inset(-14% 100% -22% 0%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+    clip-path: inset(-14% -4% -22% -4%);
+  }
+}
+
+.animate-phrase-in {
+  animation: benchroom-phrase-in 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes benchroom-shimmer-sweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.animate-phrase-shimmer {
+  animation: benchroom-shimmer-sweep 780ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes benchroom-letter-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+.animate-letter-in {
+  animation: benchroom-letter-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .lapse-canvas-bg {
@@ -409,6 +567,12 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-aurora-a,
+  .animate-aurora-b,
+  .animate-ai-gradient,
+  .animate-phrase-in,
+  .animate-phrase-shimmer,
+  .animate-letter-in,
   .lapse-fade-in,
   .lapse-page-enter,
   .lapse-edge-beam,

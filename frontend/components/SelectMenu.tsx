@@ -84,7 +84,7 @@ export function SelectMenu({
     };
   }, [open, updatePosition]);
 
-  const paddingClass = size === "sm" ? "px-3 py-2 text-xs" : "px-3.5 py-2 text-sm";
+  const paddingClass = size === "sm" ? "h-10 px-3 text-xs" : "px-3.5 py-2.5 text-sm";
 
   return (
     <div className={`relative ${className}`}>
@@ -97,24 +97,16 @@ export function SelectMenu({
         aria-expanded={open}
         aria-haspopup="listbox"
         onClick={() => setOpen((o) => !o)}
-        className={`flex w-full items-center justify-between gap-2 rounded-lg border bg-white/70 text-left backdrop-blur-sm transition-all duration-150 focus:outline-none dark:bg-white/[0.03] ${paddingClass} ${
-          open
-            ? "border-blue-500 ring-2 ring-blue-500/20 dark:border-blue-400"
-            : "border-slate-300/75 hover:border-slate-400 dark:border-white/12 dark:hover:border-white/25"
+        className={`flex w-full items-center justify-between gap-2 rounded-xl border bg-bg-subtle text-left transition-all duration-150 focus:outline-none ${paddingClass} ${
+          open ? "border-accent ring-2 ring-accent/20" : "border-line hover:border-line-strong"
         }`}
       >
-        <span
-          className={`truncate ${
-            selected
-              ? "text-slate-900 dark:text-slate-100"
-              : "text-slate-400 dark:text-slate-500"
-          }`}
-        >
+        <span className={`truncate ${selected ? "text-ink" : "text-ink-muted"}`}>
           {selected ? selected.label : placeholder}
         </span>
         <ChevronDown
-          className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
-            open ? "rotate-180 text-blue-500" : ""
+          className={`h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200 ${
+            open ? "rotate-180 text-accent" : ""
           }`}
         />
       </button>
@@ -133,7 +125,7 @@ export function SelectMenu({
               left: menuStyle.left,
               width: menuStyle.width,
             }}
-            className="z-[100] max-h-64 overflow-y-auto rounded-xl border border-slate-200/95 bg-white/95 p-1.5 shadow-xl ring-1 ring-slate-900/5 backdrop-blur-xl dark:border-slate-700/90 dark:bg-[#0c1322]/95 dark:ring-white/10"
+            className="z-[100] max-h-64 overflow-y-auto rounded-2xl border border-line-strong bg-bg-elev p-1.5 text-ink shadow-[0_22px_50px_-12px_rgba(0,0,0,0.42)] backdrop-blur-xl"
           >
             {options.map((opt) => {
               const isSelected = opt.value === value;
@@ -148,16 +140,14 @@ export function SelectMenu({
                     setOpen(false);
                     triggerRef.current?.focus();
                   }}
-                  className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition-colors ${
+                  className={`flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-xs transition-colors ${
                     isSelected
-                      ? "bg-blue-50 font-semibold text-blue-700 dark:bg-blue-600/20 dark:text-blue-200"
-                      : "text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800/80"
+                      ? "bg-accent/14 font-semibold text-accent"
+                      : "text-ink-muted hover:bg-bg-subtle hover:text-ink"
                   }`}
                 >
                   <span className="truncate">{opt.label}</span>
-                  {isSelected && (
-                    <Check className="h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-blue-400" />
-                  )}
+                  {isSelected && <Check className="h-3.5 w-3.5 shrink-0 text-accent" />}
                 </button>
               );
             })}

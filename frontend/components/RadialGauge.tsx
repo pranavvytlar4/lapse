@@ -32,22 +32,22 @@ export function RadialGauge({ score }: RadialGaugeProps) {
           cy="32"
           r={radius}
           fill="none"
-          strokeWidth="5.5"
-          className="stroke-slate-200 dark:stroke-slate-800"
+          strokeWidth="5"
+          className="stroke-line-strong"
         />
         <circle
           cx="32"
           cy="32"
           r={radius}
           fill="none"
-          strokeWidth="5.5"
+          strokeWidth="5"
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={offset}
           className={`${strokeClass} transition-[stroke-dashoffset] duration-500 ease-out`}
         />
       </svg>
-      <span className={`absolute text-sm font-bold tabular-nums ${textClass}`}>{clamped}</span>
+      <span className={`absolute text-sm font-semibold tabular-nums ${textClass}`}>{clamped}</span>
     </div>
   );
 }

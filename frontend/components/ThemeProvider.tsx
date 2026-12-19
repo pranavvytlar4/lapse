@@ -14,7 +14,7 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "dark",
+  theme: "light",
   mounted: false,
   setTheme: () => {},
   toggleTheme: () => {},
@@ -29,17 +29,12 @@ function applyThemeToDocument(mode: ThemeMode) {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>("dark");
+  const [theme, setThemeState] = useState<ThemeMode>("light");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-    let initial: ThemeMode = "dark";
-    if (saved === "light" || saved === "dark") {
-      initial = saved;
-    } else if (window.matchMedia?.("(prefers-color-scheme: light)").matches) {
-      initial = "light";
-    }
+    const initial: ThemeMode = saved === "dark" ? "dark" : "light";
     setThemeState(initial);
     applyThemeToDocument(initial);
     setMounted(true);

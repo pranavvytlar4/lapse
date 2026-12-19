@@ -6,6 +6,7 @@ import { Check, ScanSearch, Wand2, Wrench } from "lucide-react";
 import { ConditionEditor } from "@/components/ConditionEditor";
 import { KeyBanner } from "@/components/KeyBanner";
 import { SelectMenu } from "@/components/SelectMenu";
+import { SpotlightCard } from "@/components/SpotlightCard";
 import {
   api,
   type ExceptionCategory,
@@ -30,12 +31,11 @@ const SAMPLE_PR_DIFF = `+ # SEC-412 temporary workaround while updating Alpine w
 + @pytest.mark.skip(reason="Flaky SMTP container in CI")`;
 
 const INPUT_CLASS =
-  "w-full rounded-lg border border-slate-300/75 bg-white/70 px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 backdrop-blur-sm transition-colors focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-white/12 dark:bg-white/[0.03] dark:text-slate-100 dark:placeholder-slate-500 dark:focus:bg-white/[0.05]";
+  "w-full rounded-xl border border-line bg-bg-subtle px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors focus:border-accent focus:outline-none";
 
 export default function CreateExceptionPage() {
   const router = useRouter();
 
-  // Optional PR / Code Bypass Scanner
   const [snippet, setSnippet] = useState("");
   const [scanning, setScanning] = useState(false);
   const [findings, setFindings] = useState<ScanFinding[]>([]);
@@ -159,46 +159,44 @@ export default function CreateExceptionPage() {
     title.trim().length >= 2 && system.trim().length >= 1 && reason.trim().length >= 5;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-3xl space-y-5">
       <KeyBanner errorMessage={errorMessage} />
 
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
           Create Exception
         </h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+        <p className="mt-1 text-sm text-ink-muted">
           Scan a PR diff or code snippet for bypasses, or document a temporary exception manually.
         </p>
       </div>
 
-      {/* Step progress strip */}
-      <div className="flex flex-wrap items-center gap-6 border-b border-slate-200/70 pb-4 text-xs dark:border-white/10">
-        <div className="flex items-center gap-2 font-semibold text-blue-600 dark:text-blue-300">
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white">
+      {/* Step Pills */}
+      <div className="flex flex-wrap items-center gap-3 text-xs">
+        <div className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1.5 font-semibold text-accent">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent text-[11px] font-bold text-accent-ink">
             1
           </span>
           Capture Reason
         </div>
         <div
-          className={`flex items-center gap-2 font-semibold transition-colors ${
+          className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-semibold transition-colors ${
             condition
-              ? "text-violet-600 dark:text-violet-300"
-              : "text-slate-500 dark:text-slate-400"
+              ? "border-accent/30 bg-accent/10 text-accent"
+              : "border-line bg-bg-elev text-ink-muted"
           }`}
         >
           <span
             className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
-              condition
-                ? "bg-violet-600 text-white"
-                : "bg-slate-200/80 text-slate-600 dark:bg-white/10 dark:text-slate-400"
+              condition ? "bg-accent text-accent-ink" : "bg-bg-subtle text-ink-muted"
             }`}
           >
             2
           </span>
           Structure Condition
         </div>
-        <div className="flex items-center gap-2 font-semibold text-slate-500 dark:text-slate-400">
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-200/80 text-[11px] font-bold text-slate-600 dark:bg-white/10 dark:text-slate-400">
+        <div className="inline-flex items-center gap-2 rounded-full border border-line bg-bg-elev px-3 py-1.5 font-semibold text-ink-muted">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-bg-subtle text-[11px] font-bold text-ink-muted">
             3
           </span>
           Confirm &amp; Save
@@ -206,19 +204,19 @@ export default function CreateExceptionPage() {
       </div>
 
       {/* PR / Code Bypass Scanner */}
-      <section className="space-y-3 border-b border-slate-200/70 pb-6 dark:border-white/10">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <SpotlightCard className="p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <label
             htmlFor="pr-diff-input"
-            className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white"
+            className="flex items-center gap-2 text-sm font-semibold text-ink"
           >
-            <ScanSearch className="h-4 w-4 text-violet-600 dark:text-violet-400" />
+            <ScanSearch className="h-4 w-4 text-accent" />
             Scan Code or PR Diff for Bypasses
           </label>
           <button
             type="button"
             onClick={() => setSnippet(SAMPLE_PR_DIFF)}
-            className="rounded-lg bg-slate-900/[0.05] px-3 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-violet-500/15 hover:text-violet-700 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:text-violet-200"
+            className="inline-flex min-h-[32px] items-center rounded-full border border-line bg-bg-subtle px-3.5 py-1 text-xs font-medium text-ink transition hover:border-accent/40 hover:text-accent"
           >
             Load sample PR diff
           </button>
@@ -226,42 +224,40 @@ export default function CreateExceptionPage() {
 
         <textarea
           id="pr-diff-input"
-          rows={3}
+          rows={4}
           value={snippet}
           onChange={(e) => setSnippet(e.target.value)}
           placeholder="Paste PR diff or code snippet (detects verify=False, # nosec, @pytest.mark.skip, mute_alert, AdministratorAccess)..."
-          className="w-full rounded-lg border border-slate-300/75 bg-white/70 p-3 font-mono text-xs text-slate-900 placeholder-slate-400 backdrop-blur-sm focus:border-violet-500 focus:bg-white focus:outline-none dark:border-white/12 dark:bg-white/[0.03] dark:text-slate-100 dark:placeholder-slate-500 dark:focus:bg-white/[0.05]"
+          className="mb-3 w-full rounded-xl border border-line bg-bg-subtle p-3.5 font-mono text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
         />
 
         <button
           type="button"
           disabled={scanning || !snippet.trim()}
           onClick={handleScanSnippet}
-          className="inline-flex items-center gap-2 rounded-lg bg-violet-600/15 px-3.5 py-2 text-xs font-semibold text-violet-700 transition-colors hover:bg-violet-600/25 disabled:opacity-50 dark:bg-violet-500/20 dark:text-violet-200 dark:hover:bg-violet-500/30"
+          className="inline-flex min-h-[38px] items-center gap-2 rounded-full bg-accent px-5 py-1.5 text-xs font-semibold text-accent-ink shadow-[0_12px_28px_-10px_var(--glow)] transition hover:-translate-y-0.5 hover:brightness-110 disabled:opacity-50"
         >
           <ScanSearch className="h-3.5 w-3.5" />
           {scanning ? "Scanning..." : "Scan snippet"}
         </button>
 
         {findings.length > 0 && (
-          <div className="divide-y divide-slate-200/70 pt-2 dark:divide-white/10">
+          <div className="mt-4 space-y-2.5">
             {findings.map((f, idx) => (
               <div
                 key={idx}
-                className="flex flex-wrap items-center justify-between gap-3 border-l-2 border-violet-500/70 py-2.5 pl-3 text-xs"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-bg-subtle/60 p-3.5 text-xs"
               >
-                <div className="space-y-0.5">
-                  <div className="font-semibold text-slate-900 dark:text-slate-100">
-                    {f.title}
-                  </div>
-                  <code className="block font-mono text-[11px] text-blue-700 dark:text-blue-300">
+                <div className="space-y-1">
+                  <div className="font-semibold text-ink">{f.title}</div>
+                  <code className="block font-mono text-[11px] text-accent">
                     {f.matched_line}
                   </code>
                 </div>
                 <button
                   type="button"
                   onClick={() => applyFinding(f)}
-                  className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-500"
+                  className="inline-flex min-h-[34px] items-center rounded-full bg-accent px-4 py-1 text-xs font-semibold text-accent-ink transition hover:brightness-110"
                 >
                   Use finding
                 </button>
@@ -269,15 +265,13 @@ export default function CreateExceptionPage() {
             ))}
           </div>
         )}
-      </section>
+      </SpotlightCard>
 
-      <form onSubmit={handleSave} className="space-y-5">
+      <SpotlightCard className="p-6">
+        <form onSubmit={handleSave} className="space-y-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
-              <label
-                htmlFor="exc-title"
-                className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300"
-              >
+              <label htmlFor="exc-title" className="mb-1.5 block text-xs font-medium text-ink-muted">
                 Title
               </label>
               <input
@@ -294,7 +288,7 @@ export default function CreateExceptionPage() {
             <div>
               <label
                 htmlFor="exc-category"
-                className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300"
+                className="mb-1.5 block text-xs font-medium text-ink-muted"
               >
                 Category
               </label>
@@ -315,7 +309,7 @@ export default function CreateExceptionPage() {
             <div>
               <label
                 htmlFor="exc-system"
-                className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300"
+                className="mb-1.5 block text-xs font-medium text-ink-muted"
               >
                 System / Service
               </label>
@@ -331,10 +325,7 @@ export default function CreateExceptionPage() {
             </div>
 
             <div>
-              <label
-                htmlFor="exc-owner"
-                className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300"
-              >
+              <label htmlFor="exc-owner" className="mb-1.5 block text-xs font-medium text-ink-muted">
                 Owner
               </label>
               <input
@@ -351,7 +342,7 @@ export default function CreateExceptionPage() {
             <div>
               <label
                 htmlFor="exc-approved-by"
-                className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300"
+                className="mb-1.5 block text-xs font-medium text-ink-muted"
               >
                 Approved By
               </label>
@@ -369,7 +360,7 @@ export default function CreateExceptionPage() {
             <div>
               <label
                 htmlFor="exc-severity"
-                className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300"
+                className="mb-1.5 block text-xs font-medium text-ink-muted"
               >
                 Severity
               </label>
@@ -390,7 +381,7 @@ export default function CreateExceptionPage() {
             <div>
               <label
                 htmlFor="exc-due-date"
-                className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300"
+                className="mb-1.5 block text-xs font-medium text-ink-muted"
               >
                 Expires / Review By
               </label>
@@ -407,7 +398,7 @@ export default function CreateExceptionPage() {
             <div className="sm:col-span-2">
               <label
                 htmlFor="exc-description"
-                className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300"
+                className="mb-1.5 block text-xs font-medium text-ink-muted"
               >
                 What was bypassed? (Description)
               </label>
@@ -425,7 +416,7 @@ export default function CreateExceptionPage() {
             <div className="sm:col-span-2">
               <label
                 htmlFor="exc-reason"
-                className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300"
+                className="mb-1.5 block text-xs font-medium text-ink-muted"
               >
                 Written Reason (why was this exception made?)
               </label>
@@ -441,10 +432,7 @@ export default function CreateExceptionPage() {
             </div>
 
             <div>
-              <label
-                htmlFor="exc-hint"
-                className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300"
-              >
+              <label htmlFor="exc-hint" className="mb-1.5 block text-xs font-medium text-ink-muted">
                 End Condition Hint (optional)
               </label>
               <input
@@ -460,7 +448,7 @@ export default function CreateExceptionPage() {
             <div>
               <label
                 htmlFor="exc-evidence"
-                className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300"
+                className="mb-1.5 block text-xs font-medium text-ink-muted"
               >
                 Evidence Note (optional)
               </label>
@@ -475,12 +463,12 @@ export default function CreateExceptionPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               disabled={!canStructure || parsing}
               onClick={handleStructure}
-              className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-violet-500 disabled:opacity-50"
+              className="inline-flex min-h-[38px] items-center gap-2 rounded-full bg-accent px-5 py-1.5 text-xs font-semibold text-accent-ink shadow-[0_12px_28px_-10px_var(--glow)] transition hover:brightness-110 disabled:opacity-50"
             >
               <Wand2 className="h-3.5 w-3.5" />
               {parsing ? "Structuring..." : "Structure reason"}
@@ -489,7 +477,7 @@ export default function CreateExceptionPage() {
             <button
               type="button"
               onClick={handleManual}
-              className="inline-flex items-center gap-2 rounded-lg bg-slate-900/[0.05] px-3.5 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-blue-500/15 hover:text-blue-700 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:text-blue-200"
+              className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-line bg-bg-elev px-4 py-1.5 text-xs font-medium text-ink-muted transition hover:border-line-strong hover:text-ink"
             >
               <Wrench className="h-3.5 w-3.5" />
               Manual form
@@ -498,10 +486,10 @@ export default function CreateExceptionPage() {
 
           {parseMessage && (
             <div
-              className={`border-l-2 px-4 py-2 text-xs font-medium ${
+              className={`rounded-xl border px-4 py-2.5 text-xs font-medium ${
                 fallbackUsed
-                  ? "border-amber-500 bg-amber-500/[0.07] text-amber-800 dark:text-amber-200"
-                  : "border-emerald-500 bg-emerald-500/[0.07] text-emerald-800 dark:text-emerald-200"
+                  ? "border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-200"
+                  : "border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-200"
               }`}
             >
               {parseMessage}
@@ -509,12 +497,10 @@ export default function CreateExceptionPage() {
           )}
 
           {condition && (
-            <div className="space-y-4 border-t border-slate-200/70 pt-5 dark:border-white/10">
+            <div className="space-y-4 border-t border-line pt-5">
               <div>
-                <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
-                  Edit &amp; Confirm End Condition
-                </h2>
-                <p className="text-xs text-slate-600 dark:text-slate-400">
+                <h2 className="text-sm font-semibold text-ink">Edit &amp; Confirm End Condition</h2>
+                <p className="text-xs text-ink-muted">
                   Verify the structured fields before saving. A human always approves the final
                   record.
                 </p>
@@ -526,7 +512,7 @@ export default function CreateExceptionPage() {
                 <button
                   type="submit"
                   disabled={saving || !owner.trim() || !condition.summary.trim()}
-                  className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-blue-500 disabled:opacity-50"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-accent px-6 py-2 text-xs font-semibold text-accent-ink shadow-[0_14px_30px_-10px_var(--glow)] transition hover:-translate-y-0.5 hover:brightness-110 disabled:opacity-50"
                 >
                   <Check className="h-3.5 w-3.5" />
                   {saving ? "Saving..." : "Confirm & save exception"}
@@ -535,6 +521,7 @@ export default function CreateExceptionPage() {
             </div>
           )}
         </form>
+      </SpotlightCard>
     </div>
   );
 }

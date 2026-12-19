@@ -1,12 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { CheckCircle2, Clock, ExternalLink, Repeat, ShieldAlert } from "lucide-react";
 import { CategoryBadge, ExpiryBadge, SeverityBadge } from "@/components/Badges";
 import { KeyBanner } from "@/components/KeyBanner";
 import { MemoryCitations } from "@/components/MemoryCitations";
-import { BlurFade } from "@/components/SpotlightCard";
+import { BlurFade, SpotlightCard } from "@/components/SpotlightCard";
 import { api, type AdviceResult, type ExceptionRecord, type ExpiryState } from "@/lib/api";
 
 export default function RenewalCenterPage() {
@@ -118,35 +118,34 @@ export default function RenewalCenterPage() {
   const selectedExc = exceptions.find((e) => e.id === selectedId) || null;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <KeyBanner errorMessage={errorMessage} />
 
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
             Renewal Center
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-ink-muted">
             Review expired, upcoming, and active exceptions. Toggle Memory ON/OFF and record human
             decisions directly.
           </p>
         </div>
 
-        {/* Tactile Memory ON / OFF Switch */}
         <button
           type="button"
           role="switch"
           aria-checked={memoryOn}
           onClick={() => setMemoryOn((prev) => !prev)}
-          className={`inline-flex items-center gap-3 rounded-full border px-3.5 py-2 text-xs font-semibold shadow-xs transition-all ${
+          className={`inline-flex min-h-[38px] items-center gap-3 rounded-full border px-4 py-1.5 text-xs font-semibold transition-all ${
             memoryOn
-              ? "border-violet-300 bg-violet-50 text-violet-800 dark:border-violet-500/45 dark:bg-violet-600/20 dark:text-violet-100"
-              : "border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+              ? "border-accent/40 bg-accent/12 text-accent"
+              : "border-line bg-bg-elev text-ink-muted hover:text-ink"
           }`}
         >
           <span
             className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-              memoryOn ? "bg-violet-600" : "bg-slate-300 dark:bg-slate-700"
+              memoryOn ? "bg-accent" : "bg-line-strong"
             }`}
           >
             <span
@@ -160,13 +159,13 @@ export default function RenewalCenterPage() {
       </div>
 
       {triageNotice && (
-        <div className="border-l-2 border-emerald-500 bg-emerald-500/[0.07] px-4 py-2 text-xs font-medium text-emerald-800 dark:text-emerald-200">
+        <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/10 px-4 py-3 text-xs font-medium text-emerald-700 dark:text-emerald-200">
           {triageNotice}
         </div>
       )}
 
-      {/* Tabs: Expired / Upcoming / Active */}
-      <div className="flex flex-wrap gap-2 border-b border-slate-200/70 pb-3 dark:border-white/10">
+      {/* Filter Tabs */}
+      <div className="flex flex-wrap gap-2">
         {(
           [
             { key: "expired", label: `Expired (${counts.expired})` },
@@ -178,10 +177,10 @@ export default function RenewalCenterPage() {
             key={t.key}
             type="button"
             onClick={() => setTab(t.key)}
-            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+            className={`inline-flex min-h-[36px] items-center rounded-full border px-4 py-1.5 text-xs font-semibold transition-all ${
               tab === t.key
-                ? "bg-blue-600 text-white shadow-xs"
-                : "text-slate-600 hover:bg-slate-900/[0.04] hover:text-slate-950 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-slate-100"
+                ? "border-transparent bg-accent text-accent-ink shadow-[0_8px_20px_-8px_var(--glow)]"
+                : "border-line bg-bg-elev text-ink-muted hover:border-line-strong hover:text-ink"
             }`}
           >
             {t.label}
@@ -190,85 +189,80 @@ export default function RenewalCenterPage() {
       </div>
 
       {loading ? (
-        <div className="py-8 text-xs text-slate-500 dark:text-slate-400">
+        <div className="studio-card rounded-2xl py-10 text-center text-xs text-ink-muted">
           Loading renewal queue...
         </div>
       ) : (
-        <div className="grid gap-8 lg:grid-cols-12">
-          {/* List */}
-          <div className="divide-y divide-slate-200/70 lg:col-span-5 dark:divide-white/10">
-            {tabItems.length === 0 ? (
-              <div className="py-6 text-xs text-slate-500 dark:text-slate-400">
-                No {tab} exceptions in this workspace.
-              </div>
-            ) : (
-              tabItems.map((exc, idx) => {
-                const isSelected = exc.id === selectedId;
-                return (
-                  <BlurFade key={exc.id} delayMs={Math.min(idx * 30, 210)}>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedId(exc.id)}
-                    className={`w-full border-l-2 py-3.5 pl-3.5 pr-2 text-left transition-colors duration-150 ${
-                      isSelected
-                        ? "border-blue-500 bg-blue-500/[0.08]"
-                        : "border-transparent hover:border-slate-300 hover:bg-slate-900/[0.025] dark:hover:border-white/20 dark:hover:bg-white/[0.03]"
-                    }`}
-                  >
-                    <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-                      <ExpiryBadge state={exc.expiry_state} />
-                      <CategoryBadge category={exc.category} />
-                      <code className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-medium text-blue-700 dark:bg-slate-800 dark:text-blue-300">
-                        {exc.system}
-                      </code>
-                    </div>
-                    <div className="text-sm font-semibold text-slate-900 dark:text-white">
-                      {exc.title}
-                    </div>
-                    <div className="mt-1 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                      <span>{exc.owner}</span>
-                      <span>Due {exc.expires_at}</span>
-                    </div>
-                  </button>
-                  </BlurFade>
-                );
-              })
-            )}
-          </div>
+        <div className="grid gap-5 lg:grid-cols-12">
+          <SpotlightCard className="p-3 lg:col-span-5">
+            <div className="space-y-1.5">
+              {tabItems.length === 0 ? (
+                <div className="py-8 text-center text-xs text-ink-muted">
+                  No {tab} exceptions in this workspace.
+                </div>
+              ) : (
+                tabItems.map((exc, idx) => {
+                  const isSelected = exc.id === selectedId;
+                  return (
+                    <BlurFade key={exc.id} delayMs={Math.min(idx * 25, 180)}>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedId(exc.id)}
+                        className={`w-full rounded-xl border p-3.5 text-left transition-all ${
+                          isSelected
+                            ? "border-accent/40 bg-accent/10"
+                            : "border-transparent hover:border-line hover:bg-bg-subtle/70"
+                        }`}
+                      >
+                        <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
+                          <ExpiryBadge state={exc.expiry_state} />
+                          <CategoryBadge category={exc.category} />
+                          <code className="rounded-full border border-line bg-bg-elev px-2 py-0.5 font-mono text-[10px] font-medium text-ink-muted">
+                            {exc.system}
+                          </code>
+                        </div>
+                        <div className="text-sm font-semibold text-ink">{exc.title}</div>
+                        <div className="mt-1 flex items-center justify-between text-[11px] text-ink-muted">
+                          <span>{exc.owner}</span>
+                          <span>Due {exc.expires_at}</span>
+                        </div>
+                      </button>
+                    </BlurFade>
+                  );
+                })
+              )}
+            </div>
+          </SpotlightCard>
 
-          {/* Selected Advice & Quick Triage */}
-          <div className="lg:col-span-7 lg:border-l lg:border-slate-200/70 lg:pl-6 dark:lg:border-white/10">
+          <SpotlightCard className="p-5 lg:col-span-7">
             {selectedExc ? (
               <div className="space-y-5">
-                <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-4">
                   <div>
                     <div className="mb-1.5 flex flex-wrap items-center gap-2">
                       <SeverityBadge severity={selectedExc.severity} />
                       {selectedExc.repeat_flag?.is_repeated && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-violet-200 bg-violet-50 px-2.5 py-0.5 text-[11px] font-medium text-violet-700 dark:border-violet-500/35 dark:bg-violet-500/15 dark:text-violet-300">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-accent/25 bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium text-accent">
                           <Repeat className="h-3 w-3" />
                           Repeated on {selectedExc.system}
                         </span>
                       )}
                     </div>
-                    <h2 className="text-base font-semibold text-slate-900 dark:text-white">
-                      {selectedExc.title}
-                    </h2>
+                    <h2 className="text-base font-semibold text-ink">{selectedExc.title}</h2>
                   </div>
 
                   <Link
                     href={`/exceptions/${encodeURIComponent(selectedExc.id)}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600/15 px-3 py-1.5 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-600/25 dark:text-blue-200"
+                    className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-line bg-bg-subtle px-3.5 py-1 text-xs font-semibold text-ink transition hover:border-accent/40 hover:text-accent"
                   >
                     Full Evidence View
                     <ExternalLink className="h-3 w-3" />
                   </Link>
                 </div>
 
-                <p className="text-xs text-slate-600 dark:text-slate-300">{selectedExc.reason}</p>
+                <p className="text-xs leading-relaxed text-ink-muted">{selectedExc.reason}</p>
 
-                {/* Quick Human Triage Bar */}
-                <div className="flex flex-wrap items-center gap-2 border-y border-slate-200/70 py-3 dark:border-white/10">
+                <div className="flex flex-wrap items-center gap-2 rounded-xl border border-line bg-bg-subtle/60 p-3">
                   <input
                     id="renewal-reviewer"
                     aria-label="Reviewer name"
@@ -276,65 +270,69 @@ export default function RenewalCenterPage() {
                     value={reviewer}
                     onChange={(e) => setReviewer(e.target.value)}
                     placeholder="Reviewer name"
-                    className="w-32 rounded-lg border border-slate-300/75 bg-white/70 px-2.5 py-1.5 text-xs text-slate-900 focus:border-blue-500 focus:outline-none dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-100"
+                    className="h-9 w-36 rounded-xl border border-line bg-bg px-3 text-xs text-ink outline-none focus:border-accent"
                   />
                   <button
                     type="button"
                     disabled={triaging || !reviewer.trim()}
                     onClick={() => handleQuickTriage("resolved")}
-                    className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-emerald-500 disabled:opacity-50"
+                    className="inline-flex min-h-[34px] items-center gap-1 rounded-full bg-emerald-600 px-3.5 py-1 text-xs font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
                   >
-                    <CheckCircle2 className="h-3 w-3" />
+                    <CheckCircle2 className="h-3.5 w-3.5" />
                     Restore safeguard
                   </button>
                   <button
                     type="button"
                     disabled={triaging || !reviewer.trim()}
                     onClick={() => handleQuickTriage("renewed")}
-                    className="inline-flex items-center gap-1 rounded-lg bg-amber-500/15 px-3 py-1.5 text-xs font-semibold text-amber-800 transition-colors hover:bg-amber-500/25 disabled:opacity-50 dark:text-amber-200"
+                    className="inline-flex min-h-[34px] items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/15 px-3.5 py-1 text-xs font-semibold text-amber-700 transition hover:bg-amber-500/25 disabled:opacity-50 dark:text-amber-200"
                   >
-                    <Clock className="h-3 w-3" />
+                    <Clock className="h-3.5 w-3.5" />
                     Renew +14d
                   </button>
                   <button
                     type="button"
                     disabled={triaging || !reviewer.trim()}
                     onClick={() => handleQuickTriage("incident")}
-                    className="inline-flex items-center gap-1 rounded-lg bg-rose-500/15 px-3 py-1.5 text-xs font-semibold text-rose-800 transition-colors hover:bg-rose-500/25 disabled:opacity-50 dark:text-rose-200"
+                    className="inline-flex min-h-[34px] items-center gap-1 rounded-full border border-rose-500/30 bg-rose-500/15 px-3.5 py-1 text-xs font-semibold text-rose-700 transition hover:bg-rose-500/25 disabled:opacity-50 dark:text-rose-200"
                   >
-                    <ShieldAlert className="h-3 w-3" />
+                    <ShieldAlert className="h-3.5 w-3.5" />
                     Log incident
                   </button>
                 </div>
 
                 {loadingAdvice || !advice ? (
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Evaluating advice...
-                  </p>
+                  <p className="text-xs text-ink-muted">Evaluating advice...</p>
                 ) : (
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span
-                        className={`font-bold uppercase ${
-                          advice.memory_on
-                            ? "text-violet-700 dark:text-violet-300"
-                            : "text-slate-500 dark:text-slate-400"
+                        className={`font-mono font-semibold uppercase ${
+                          advice.memory_on ? "text-accent" : "text-ink-muted"
                         }`}
                       >
                         Memory {advice.memory_on ? "ON" : "OFF"}
                       </span>
-                      <span className="text-slate-500 dark:text-slate-400">{advice.notice}</span>
+                      <span className="text-ink-muted">{advice.notice}</span>
                     </div>
 
-                    <div className="border-l-2 border-blue-500 bg-blue-500/[0.07] px-3.5 py-2 text-xs font-semibold text-blue-900 dark:text-blue-100">
+                    <div
+                      className={`rounded-xl border px-3.5 py-2.5 text-xs font-semibold ${
+                        advice.recommendation === "escalate_root_cause"
+                          ? "border-rose-500/25 bg-rose-500/10 text-rose-700 dark:text-rose-200"
+                          : advice.recommendation === "restore_safeguard"
+                          ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-200"
+                          : "border-accent/25 bg-accent/10 text-ink"
+                      }`}
+                    >
                       {advice.recommendation.replace(/_/g, " ").toUpperCase()} — {advice.headline}
                     </div>
 
                     <div>
-                      <div className="mb-1 text-[11px] font-semibold uppercase text-blue-700 dark:text-blue-300">
+                      <div className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent-2">
                         Facts
                       </div>
-                      <ul className="list-disc space-y-1 pl-4 text-xs text-slate-700 dark:text-slate-300">
+                      <ul className="list-disc space-y-1 pl-4 text-xs text-ink/90">
                         {advice.facts.map((f, i) => (
                           <li key={i}>{f}</li>
                         ))}
@@ -342,10 +340,10 @@ export default function RenewalCenterPage() {
                     </div>
 
                     <div>
-                      <div className="mb-1 text-[11px] font-semibold uppercase text-violet-700 dark:text-violet-300">
+                      <div className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
                         Predictions
                       </div>
-                      <ul className="list-disc space-y-1 pl-4 text-xs text-slate-700 dark:text-slate-300">
+                      <ul className="list-disc space-y-1 pl-4 text-xs text-ink/90">
                         {advice.predictions.map((p, i) => (
                           <li key={i}>{p}</li>
                         ))}
@@ -354,7 +352,7 @@ export default function RenewalCenterPage() {
 
                     {advice.memory_on && (
                       <div>
-                        <div className="mb-1.5 text-[11px] font-semibold uppercase text-slate-500 dark:text-slate-400">
+                        <div className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
                           Cited Stored Records ({advice.citations.length})
                         </div>
                         <MemoryCitations citations={advice.citations} />
@@ -364,11 +362,11 @@ export default function RenewalCenterPage() {
                 )}
               </div>
             ) : (
-              <div className="py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+              <div className="py-10 text-center text-xs text-ink-muted">
                 Select an exception on the left to inspect renewal advice.
               </div>
             )}
-          </div>
+          </SpotlightCard>
         </div>
       )}
     </div>
