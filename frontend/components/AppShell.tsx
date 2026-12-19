@@ -226,7 +226,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {isHome ? (
         <>
-          <main key={pathname} className="relative z-10 flex w-full flex-1 items-center">
+          <main key={pathname} className="relative z-10 flex w-full flex-1 flex-col">
             {children}
           </main>
           <footer className="relative z-10 w-full border-t border-line/60 bg-bg-elev/30 backdrop-blur-sm">
