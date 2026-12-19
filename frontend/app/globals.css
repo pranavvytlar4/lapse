@@ -1,0 +1,438 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --lapse-bg: #f6f8fc;
+  --lapse-surface: #ffffff;
+  --lapse-surface-muted: #f1f5f9;
+  --lapse-border: rgba(15, 23, 42, 0.09);
+  --lapse-text: #0f172a;
+  --lapse-text-muted: #475569;
+  --lapse-grid-dot: rgba(15, 23, 42, 0.075);
+  --lapse-spotlight: rgba(37, 99, 235, 0.085);
+}
+
+.dark {
+  color-scheme: dark;
+  --lapse-bg: #050811;
+  --lapse-surface: #0b1120;
+  --lapse-surface-muted: #070b15;
+  --lapse-border: rgba(148, 163, 184, 0.14);
+  --lapse-text: #f1f5f9;
+  --lapse-text-muted: #94a3b8;
+  --lapse-grid-dot: rgba(148, 163, 184, 0.095);
+  --lapse-spotlight: rgba(59, 130, 246, 0.16);
+}
+
+body {
+  background-color: var(--lapse-bg);
+  color: var(--lapse-text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.lapse-canvas-bg {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(59, 130, 246, 0.13), transparent),
+    radial-gradient(ellipse 50% 40% at 85% 0%, rgba(139, 92, 246, 0.09), transparent);
+}
+
+.dark .lapse-canvas-bg {
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(37, 99, 235, 0.18), transparent),
+    radial-gradient(ellipse 45% 35% at 88% 0%, rgba(139, 92, 246, 0.14), transparent);
+}
+
+@keyframes lapse-fade-up {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+.lapse-fade-in {
+  animation: lapse-fade-up 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes lapse-shimmer-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.lapse-shimmer-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.lapse-shimmer-btn:hover::after {
+  animation: lapse-shimmer-sweep 850ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes lapse-edge-glide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.lapse-edge-beam {
+  animation: lapse-edge-glide 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.lapse-edge-beam-reverse {
+  animation: lapse-edge-glide 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite reverse;
+}
+
+@keyframes lapse-dash-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.lapse-flow-line {
+  stroke-dasharray: 6 8;
+  animation: lapse-dash-flow 1.8s linear infinite;
+}
+
+@keyframes lapse-gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.lapse-gradient-flow {
+  background-size: 220% 220%;
+  animation: lapse-gradient-shift 7s ease infinite;
+}
+
+@keyframes lapse-aurora-float-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0) scale(1.08);
+  }
+}
+
+@keyframes lapse-aurora-float-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 20px, 0) scale(1.06);
+  }
+}
+
+.lapse-aurora-a {
+  animation: lapse-aurora-float-a 14s ease-in-out infinite;
+}
+
+.lapse-aurora-b {
+  animation: lapse-aurora-float-b 18s ease-in-out infinite;
+}
+
+@keyframes lapse-soft-pulse {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.lapse-pulse-soft {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lapse-soft-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes lapse-shiny-sweep {
+  0% {
+    background-position: 160% 50%;
+  }
+  100% {
+    background-position: -60% 50%;
+  }
+}
+
+.lapse-shiny-text {
+  background-size: 260% 100%;
+  animation: lapse-shiny-sweep 4.2s linear infinite;
+}
+
+@keyframes lapse-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lapse-orbit-slow {
+  animation: lapse-orbit-spin 28s linear infinite;
+}
+
+.lapse-orbit-reverse {
+  animation: lapse-orbit-spin 36s linear infinite reverse;
+}
+
+@keyframes lapse-btn-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.04);
+  }
+}
+
+.lapse-btn-glow {
+  animation: lapse-btn-glow-pulse 3.4s ease-in-out infinite;
+}
+
+@keyframes lapse-bar-rise {
+  from {
+    opacity: 0.25;
+    transform: scaleY(0.08);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.lapse-bar-grow {
+  transform-origin: bottom;
+  animation: lapse-bar-rise 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lapse-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.lapse-progress-fill {
+  transform-origin: left;
+  animation: lapse-progress-grow 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lapse-nav-enter {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+.lapse-nav-drop {
+  animation: lapse-nav-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lapse-caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.lapse-caret {
+  animation: lapse-caret-blink 900ms steps(1, end) infinite;
+}
+
+@keyframes lapse-page-enter {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(12px) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0) scale(1);
+  }
+}
+
+.lapse-page-enter {
+  animation: lapse-page-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lapse-pill-breathe {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(59, 130, 246, 0.25),
+      0 4px 16px -4px rgba(59, 130, 246, 0.22);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(96, 165, 250, 0.48),
+      0 6px 22px -2px rgba(99, 102, 241, 0.36);
+  }
+}
+
+.lapse-pill-glow {
+  animation: lapse-pill-breathe 3.2s ease-in-out infinite;
+}
+
+@keyframes lapse-icon-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+.lapse-icon-active {
+  animation: lapse-icon-bob 2.6s ease-in-out infinite;
+}
+
+@keyframes lapse-drawer-item {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.lapse-drawer-item {
+  animation: lapse-drawer-item 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lapse-arc-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.7));
+  }
+}
+
+.lapse-arc-breathe {
+  animation: lapse-arc-breathe 3s ease-in-out infinite;
+}
+
+@keyframes lapse-float-orb {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.5;
+  }
+  33% {
+    transform: translate3d(18px, -24px, 0) scale(1.12);
+    opacity: 0.85;
+  }
+  66% {
+    transform: translate3d(-14px, 12px, 0) scale(0.95);
+    opacity: 0.6;
+  }
+}
+
+.lapse-float-orb {
+  animation: lapse-float-orb 11s ease-in-out infinite;
+}
+
+@keyframes lapse-ring-pulse {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.14;
+  }
+  100% {
+    transform: scale(0.86);
+    opacity: 0.45;
+  }
+}
+
+.lapse-ring-pulse {
+  animation: lapse-ring-pulse 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lapse-fade-in,
+  .lapse-page-enter,
+  .lapse-edge-beam,
+  .lapse-edge-beam-reverse,
+  .lapse-flow-line,
+  .lapse-gradient-flow,
+  .lapse-aurora-a,
+  .lapse-aurora-b,
+  .lapse-pulse-soft,
+  .lapse-shiny-text,
+  .lapse-orbit-slow,
+  .lapse-orbit-reverse,
+  .lapse-btn-glow,
+  .lapse-bar-grow,
+  .lapse-progress-fill,
+  .lapse-nav-drop,
+  .lapse-caret,
+  .lapse-pill-glow,
+  .lapse-icon-active,
+  .lapse-drawer-item,
+  .lapse-arc-breathe,
+  .lapse-float-orb,
+  .lapse-ring-pulse,
+  .lapse-shimmer-btn:hover::after {
+    animation: none !important;
+  }
+}

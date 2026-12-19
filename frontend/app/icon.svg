@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="lapsePrimary" x1="14" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="55%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <linearGradient id="lapseArc" x1="28" y1="16" x2="48" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#60A5FA" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M16 12V44C16 48.4183 19.5817 52 24 52H48"
+    stroke="url(#lapsePrimary)"
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M28 16C39.0457 16 48 24.9543 48 36"
+    stroke="url(#lapseArc)"
+    stroke-width="5.5"
+    stroke-linecap="round"
+  />
+  <path
+    d="M28 28C32.4183 28 36 31.5817 36 36"
+    stroke="#A78BFA"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-opacity="0.9"
+  />
+  <circle cx="48" cy="16" r="4.5" fill="#38BDF8" />
+</svg>
